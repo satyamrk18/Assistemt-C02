@@ -1,0 +1,9 @@
+SELECT
+    z.id AS zone_id,
+    z.name,
+    COUNT(s.id) AS total_spaces,
+    SUM(CASE WHEN s.occupied = FALSE THEN 1 ELSE 0 END) AS free_spaces
+FROM parking_zone AS z
+LEFT JOIN parking_spot AS s ON s.zone_id = z.id
+GROUP BY z.id, z.name
+ORDER BY z.id;
